@@ -1,0 +1,10 @@
+.env
+data/*
+!data/.gitkeep
+lnd-data/
+*.macaroon
+*.backup
+*.cert
+*.crt
+*.key
+*.pem
