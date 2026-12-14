@@ -1,0 +1,36 @@
+services:
+  rtl:
+    image: shahanafarooqui/rtl:v0.15.16
+    container_name: rtl
+    restart: unless-stopped
+    ports:
+      - "${RTL_BIND:-127.0.0.1}:${RTL_PORT:-3001}:3001"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3001"
+      LN_IMPLEMENTATION: LND
+      LN_SERVER_URL: ${LND_SERVER_URL:?Set LND_SERVER_URL in .env}
+      RTL_SSO: ${RTL_SSO:-0}
+      CONFIG_PATH: /lnd/lnd.conf
+      RTL_CONFIG_PATH: /data
+      MACAROON_PATH: /lnd/data/chain/bitcoin/mainnet
+      CHANNEL_BACKUP_PATH: /data/channel-backups
+    volumes:
+      - type: bind
+        source: ${RTL_DATA_DIR:-./data}
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${LND_DATA_DIR:?Set LND_DATA_DIR in .env}
+        target: /lnd
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - lightning
+
+networks:
+  lightning:
+    external: true
+    name: ${LIGHTNING_DOCKER_NETWORK:-lightning}
