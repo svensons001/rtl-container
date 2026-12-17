@@ -9,7 +9,7 @@ This is a deployment template, not a copy or fork of RTL's application source. I
 - Application source: [Ride-The-Lightning/RTL](https://github.com/Ride-The-Lightning/RTL)
 - Container image used by this template: [shahanafarooqui/rtl](https://hub.docker.com/r/shahanafarooqui/rtl)
 - RTL is MIT-licensed by Shahana Farooqui; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- This repository's deployment template is MIT-licensed to Sven Hotzkow; see [LICENSE](LICENSE).
+- This repository's deployment template is licensed to Sven Hotzkow under the PolyForm Noncommercial License 1.0.0; see [LICENSE](LICENSE).
 
 ## Start
 
